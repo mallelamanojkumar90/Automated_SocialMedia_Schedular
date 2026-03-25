@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Queue Dashboard</h2>
+    <p class="muted">Current UTC: {{ now_utc|date:"Y-m-d H:i:s" }}</p>
+    <a class="btn" href="{% url 'posts:create' %}">Create New Scheduled Post</a>
+</section>
+
+<section class="grid">
+    <article class="card">
+        <h3>Pending <span class="pill">{{ pending_posts|length }}</span></h3>
+        {% for post in pending_posts %}
+            <div style="padding: 0.55rem 0; border-bottom: 1px solid #e8edf3;">
+                <strong>{{ post.get_platform_display }}</strong>
+                <p>{{ post.content|truncatechars:90 }}</p>
+                <p class="muted">{{ post.scheduled_time|date:"Y-m-d H:i:s" }} UTC | {{ post.get_status_display }}</p>
+                <a class="btn btn-danger" href="{% url 'posts:delete' post.pk %}">Delete</a>
+            </div>
+        {% empty %}
+            <p class="muted">No pending posts.</p>
+        {% endfor %}
+    </article>
+
+    <article class="card">
+        <h3>Published <span class="pill">{{ published_posts|length }}</span></h3>
+        {% for post in published_posts %}
+            <div style="padding: 0.55rem 0; border-bottom: 1px solid #e8edf3;">
+                <strong>{{ post.get_platform_display }}</strong>
+                <p>{{ post.content|truncatechars:90 }}</p>
+                <p class="muted">Published at {{ post.published_at|date:"Y-m-d H:i:s" }} UTC</p>
+            </div>
+        {% empty %}
+            <p class="muted">No published posts yet.</p>
+        {% endfor %}
+    </article>
+
+    <article class="card">
+        <h3>Failed <span class="pill">{{ failed_posts|length }}</span></h3>
+        {% for post in failed_posts %}
+            <div style="padding: 0.55rem 0; border-bottom: 1px solid #e8edf3;">
+                <strong>{{ post.get_platform_display }}</strong>
+                <p>{{ post.content|truncatechars:90 }}</p>
+                {% with latest_log=post.logs.first %}
+                    {% if latest_log %}
+                        <p class="muted">Error: {{ latest_log.error_message|truncatechars:100 }}</p>
+                    {% endif %}
+                {% endwith %}
+            </div>
+        {% empty %}
+            <p class="muted">No failed posts.</p>
+        {% endfor %}
+    </article>
+</section>
+{% endblock %}

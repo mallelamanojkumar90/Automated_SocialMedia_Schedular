@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h2>Compose Scheduled Post</h2>
+    <p class="muted">Create text + optional image and schedule in UTC.</p>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {{ form.platform.label_tag }} {{ form.platform }}
+        {{ form.content.label_tag }} {{ form.content }}
+        <p class="muted">Characters: <span id="char-count">0</span>/280</p>
+        {{ form.image.label_tag }} {{ form.image }}
+        {{ form.scheduled_time.label_tag }} {{ form.scheduled_time }}
+        {% if form.scheduled_time.help_text %}<p class="muted">{{ form.scheduled_time.help_text }}</p>{% endif %}
+        <button type="submit">Schedule Post</button>
+    </form>
+</section>
+
+<script>
+    (function () {
+        const contentEl = document.getElementById("id_content");
+        const countEl = document.getElementById("char-count");
+        function updateCount() {
+            countEl.textContent = contentEl.value.length;
+        }
+        if (contentEl && countEl) {
+            updateCount();
+            contentEl.addEventListener("input", updateCount);
+        }
+    })();
+</script>
+{% endblock %}
