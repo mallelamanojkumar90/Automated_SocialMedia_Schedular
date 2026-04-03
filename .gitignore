@@ -65,3 +65,30 @@ celerybeat.pid
 htmlcov/
 .pytest_cache/
 .tox/
+
+# Mypy and other static analysis
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.ruff_cache/
+.pylint.d/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Documentation
+docs/_build/
+
+# Project-specific / Backups
+*.bak
+*.tmp
+*.temp
+data/*.sqlite3-journal
+data/*.wal
+
+# OS specific (expanded)
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
