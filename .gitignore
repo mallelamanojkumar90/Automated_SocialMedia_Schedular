@@ -1,4 +1,4 @@
-# Python
+# Python artifacts
 __pycache__/
 *.py[cod]
 *$py.class
@@ -22,7 +22,7 @@ share/python-wheels/
 *.egg
 MANIFEST
 
-# Virtual Environment
+# Virtual Environments
 .env/
 .venv/
 env/
@@ -30,13 +30,19 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+.python-version
 
-# Django
+# Django specific
 *.log
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
+db.sqlite3-shm
+db.sqlite3-wal
 data/db.sqlite3
+data/*.sqlite3-journal
+data/*.shm
+data/*.wal
 *.sqlite3
 *.sqlite3-journal
 media/
@@ -46,32 +52,46 @@ staticfiles/
 .env
 .env.local
 .env.dev
+.env.prod
+.env.*
+!.env.example
 
 # Celery
 celerybeat-schedule
 celerybeat.pid
 *.pid
 
-# IDEs and Editors
+# IDEs & Editors
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
 .DS_Store
+*.sublime-project
+*.sublime-workspace
+.project
+.pydevproject
+.settings/
 
-# Testing and Coverage
+# Testing & Coverage
 .coverage
+.coverage.*
 htmlcov/
 .pytest_cache/
 .tox/
+.nox/
+coverage.xml
+nosetests.xml
+junit.xml
 
-# Mypy and other static analysis
+# Static Analysis
 .mypy_cache/
 .dmypy.json
 dmypy.json
 .ruff_cache/
 .pylint.d/
+.eslintcache
 
 # Jupyter Notebook
 .ipynb_checkpoints
@@ -80,14 +100,14 @@ dmypy.json
 # Documentation
 docs/_build/
 
-# Project-specific / Backups
+# Backups & Temporary Files
 *.bak
 *.tmp
 *.temp
-data/*.sqlite3-journal
-data/*.wal
+*#
+.directory
 
-# OS specific (expanded)
+# OS specific
 Thumbs.db
 ehthumbs.db
 Desktop.ini
